@@ -1,10 +1,9 @@
 import {
   Table,
   Model,
-  PrimaryKey,
   Column,
-  ForeignKey,
   BelongsTo,
+  ForeignKey,
 } from "sequelize-typescript";
 import ProductModel from "../../../product/repository/sequelize/product.model";
 import OrderModel from "./order.model";
@@ -15,8 +14,7 @@ import OrderModel from "./order.model";
   timestamps: false,
 })
 export default class OrderItemModel extends Model {
-  @PrimaryKey
-  @Column
+  @Column({ primaryKey: true })
   declare id: string;
 
   @ForeignKey(() => ProductModel)

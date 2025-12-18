@@ -1,12 +1,11 @@
-import { Table, Model, PrimaryKey, Column } from "sequelize-typescript";
+import { Table, Model, Column } from "sequelize-typescript";
 
 @Table({
   tableName: "products",
   timestamps: false,
 })
 export default class ProductModel extends Model {
-  @PrimaryKey
-  @Column
+  @Column({ primaryKey: true })
   declare id: string;
 
   @Column({ allowNull: false })

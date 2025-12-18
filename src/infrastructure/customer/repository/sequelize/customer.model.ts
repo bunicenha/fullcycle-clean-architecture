@@ -1,7 +1,6 @@
 import {
     Table,
     Model,
-    PrimaryKey,
     Column
   } from "sequelize-typescript";
 
@@ -10,8 +9,7 @@ import {
     timestamps: false,
   })
   export default class CustomerModel extends Model {
-    @PrimaryKey
-    @Column
+    @Column({ primaryKey: true })
     declare id: string;
   
     @Column({ allowNull: false })

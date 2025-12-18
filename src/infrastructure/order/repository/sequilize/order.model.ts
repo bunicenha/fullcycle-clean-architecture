@@ -1,11 +1,10 @@
 import {
   Table,
   Model,
-  PrimaryKey,
   Column,
-  ForeignKey,
   BelongsTo,
   HasMany,
+  ForeignKey,
 } from "sequelize-typescript";
 import CustomerModel from "../../../customer/repository/sequelize/customer.model";
 import OrderItemModel from "./order-item.model";
@@ -15,8 +14,7 @@ import OrderItemModel from "./order-item.model";
   timestamps: false,
 })
 export default class OrderModel extends Model {
-  @PrimaryKey
-  @Column
+  @Column({ primaryKey: true })
   declare id: string;
 
   @ForeignKey(() => CustomerModel)
