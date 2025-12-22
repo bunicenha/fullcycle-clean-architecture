@@ -45,7 +45,7 @@ describe("E2E test for product", () => {
       price: -1,
     });
     expect(response.status).toBe(500);
-    expect(response.body.message).toBe("Price must be greater than zero");
+    expect(response.body.message).toBe("product: Price must be greater than zero");
   });
 
   it("should list all product", async () => {
